@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+  <!-- Background wrapper for maskable icons (deep background) -->
+  <rect width="512" height="512" rx="128" fill="#091310" />
+  <!-- Leaf shape -->
+  <path d="M256,80 C360,180 390,300 310,380 C230,460 110,430 80,320 C50,210 152,80 256,80 Z" fill="url(#leafGrad)" />
+  <!-- Leaf vein -->
+  <path d="M256,80 Q256,220 310,380" stroke="#042F22" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.4" />
+  <!-- Small side veins -->
+  <path d="M220,180 Q250,210 280,210" stroke="#042F22" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.3" />
+  <path d="M190,260 Q240,280 290,270" stroke="#042F22" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.3" />
+  <path d="M170,340 Q230,350 280,330" stroke="#042F22" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.3" />
+</svg>
