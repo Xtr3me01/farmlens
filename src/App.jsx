@@ -122,7 +122,12 @@ export function App() {
             <>
               {!selectedImage && (
                 <HeroBanner
-                  onStartScan={() => {}}
+                  onStartScan={() => {
+                    const el = document.getElementById('camera-capture-section');
+                    if (el) {
+                      el.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  }}
                   onOpenLibrary={() => {}}
                   currentLang={currentLang}
                 />

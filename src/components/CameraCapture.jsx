@@ -156,7 +156,7 @@ export function CameraCapture({ onImageSelected, currentLang }) {
   };
 
   return (
-    <div className="glass-panel" style={{ padding: '24px', margin: '16px 0' }}>
+    <div id="camera-capture-section" className="glass-panel" style={{ padding: '24px', margin: '16px 0' }}>
       
       <canvas ref={canvasRef} style={{ display: 'none' }} />
 
