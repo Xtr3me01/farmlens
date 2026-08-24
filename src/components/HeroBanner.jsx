@@ -22,12 +22,9 @@ export function HeroBanner({ onStartScan, currentLang }) {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', alignItems: 'center' }}>
           <div>
-            <h1 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.5rem)', lineHeight: 1.2, marginBottom: '14px' }}>
+            <h1 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.5rem)', lineHeight: 1.2, marginBottom: '24px' }}>
               Instant Crop & Disease Diagnosis in Your Hand
             </h1>
-            <p style={{ color: 'var(--text-muted)', fontSize: '1rem', lineHeight: 1.6, marginBottom: '24px', maxWidth: '560px' }}>
-              Photograph any crop specimen — <strong>Leaves, Fruits/Pods, Stems, or Tubers</strong> — to get an accurate diagnosis, confidence score, organic actions, and chemical treatments.
-            </p>
 
             <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
               <button onClick={onStartScan} className="btn-primary" style={{ padding: '14px 26px', fontSize: '1rem' }}>
@@ -48,23 +45,6 @@ export function HeroBanner({ onStartScan, currentLang }) {
             }}>
               <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#FBBF24', fontFamily: 'var(--font-heading)' }}>4 Parts</div>
               <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px' }}>Leaves, Fruits, Stems, Tubers</div>
-            </div>
-
-            <div style={{
-              background: 'rgba(6, 78, 59, 0.3)',
-              border: '1px solid var(--color-border)',
-              borderRadius: 'var(--radius-md)',
-              padding: '16px',
-              textAlign: 'center',
-              gridColumn: 'span 2'
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', color: '#34D399', fontWeight: 700, fontSize: '0.95rem' }}>
-                <ShieldCheck size={18} />
-                <span>Feature-Based AI Diagnostic Classifier</span>
-              </div>
-              <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '4px' }}>
-                Uses deterministic RGB color histograms & spot density scoring with crop pre-filtering to prevent misdiagnosis.
-              </p>
             </div>
           </div>
         </div>
