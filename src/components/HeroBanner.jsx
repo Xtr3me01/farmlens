@@ -64,18 +64,8 @@ export function HeroBanner({ onStartScan, onOpenLibrary, currentLang }) {
               border: '1px solid var(--color-border)',
               borderRadius: 'var(--radius-md)',
               padding: '16px',
-              textAlign: 'center'
-            }}>
-              <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#34D399', fontFamily: 'var(--font-heading)' }}>38</div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px' }}>{t.statClasses}</div>
-            </div>
-
-            <div style={{
-              background: 'rgba(6, 78, 59, 0.3)',
-              border: '1px solid var(--color-border)',
-              borderRadius: 'var(--radius-md)',
-              padding: '16px',
-              textAlign: 'center'
+              textAlign: 'center',
+              gridColumn: 'span 2'
             }}>
               <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#FBBF24', fontFamily: 'var(--font-heading)' }}>4 Parts</div>
               <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px' }}>Leaves, Fruits, Stems, Tubers</div>
