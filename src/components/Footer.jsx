@@ -35,16 +35,6 @@ export function Footer() {
             </p>
           </div>
 
-          <div>
-            <h4 style={{ fontSize: '0.92rem', color: '#FFFFFF', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <ShieldCheck size={16} color="#34D399" />
-              Dataset & Attribution
-            </h4>
-            <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-              Powered by Google Gemini AI Vision for real-time crop identification and disease diagnosis.
-            </p>
-          </div>
-
         </div>
 
         <div style={{

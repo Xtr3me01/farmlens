@@ -106,7 +106,7 @@ export function Navbar({ activeTab, setActiveTab, currentLang, setCurrentLang, o
               gap: '5px',
               fontWeight: 700
             }}
-            title={aiEnabled ? 'Gemini AI Vision is active. Click to manage.' : 'Click to add Gemini API key for real plant identification.'}
+            title={aiEnabled ? 'AI Vision is active. Click to manage.' : 'Click to configure AI API key for real plant identification.'}
           >
             {aiEnabled ? <Zap size={13} color="#34D399" /> : <Key size={13} color="#FBBF24" />}
             <span>{aiEnabled ? 'AI Vision ON' : 'Setup AI Key'}</span>

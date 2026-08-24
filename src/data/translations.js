@@ -17,7 +17,7 @@ export const TRANSLATIONS = {
     ctaLibrary: 'Browse Disease Library',
     statClasses: 'AI-Powered Detection',
     statCrops: 'All Nigerian Crops',
-    statOffline: 'Gemini AI Vision',
+    statOffline: 'Advanced AI Vision',
 
     // Camera View
     cameraTitle: 'Capture Leaf Photo',
@@ -54,7 +54,7 @@ export const TRANSLATIONS = {
 
     // Staples Roadmap
     staplesTitle: 'Cassava, Yam & Rice Roadmap',
-    staplesNotice: 'FarmLens uses Gemini AI to identify any Nigerian crop and diagnose diseases in real-time. Simply upload or capture a photo to get instant diagnosis with verified treatment recommendations.'
+    staplesNotice: 'FarmLens uses Advanced AI to identify any Nigerian crop and diagnose diseases in real-time. Simply upload or capture a photo to get instant diagnosis with verified treatment recommendations.'
   },
 
   ha: {
@@ -72,7 +72,7 @@ export const TRANSLATIONS = {
     ctaLibrary: 'Bincika Cututtuka',
     statClasses: 'Bincike na AI',
     statCrops: 'Duk Amfanin Gona Najeriya',
-    statOffline: 'Gemini AI Vision',
+    statOffline: 'Advanced AI Vision',
 
     cameraTitle: 'Dauki Hoton Ganye',
     cameraSubtitle: 'Sanya ganyen a tsakiyar firam din a cikin kyakkyawan haske.',
@@ -122,7 +122,7 @@ export const TRANSLATIONS = {
     ctaLibrary: 'Wo Àkójọ Àìsàn',
     statClasses: 'Àyẹwò pẹlu AI',
     statCrops: 'Gbogbo Eroko Nàìjíríà',
-    statOffline: 'Gemini AI Vision',
+    statOffline: 'Advanced AI Vision',
 
     cameraTitle: 'Ya Àworan Ewe',
     cameraSubtitle: 'Fi ewe sii àrin fireemu pẹlu ìmọlẹ tó dára.',
@@ -171,7 +171,7 @@ export const TRANSLATIONS = {
     ctaLibrary: 'Lelee Nsogbu Ubi',
     statClasses: 'Nyocha AI',
     statCrops: 'Ubi Nigeria Niile',
-    statOffline: 'Gemini AI Vision',
+    statOffline: 'Advanced AI Vision',
 
     cameraTitle: 'Nwere Foto Akwụkwọ',
     cameraSubtitle: 'Dowe akwụkwọ ahụ n\'etiti mebere maka nyocha nke ọma.',

@@ -97,7 +97,7 @@ export function ApiKeySettings({ onClose }) {
                   AI Vision Enabled ✓
                 </span>
                 <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: 0 }}>
-                  FarmLens will use Google Gemini AI to identify any plant species and diagnose diseases from photos.
+                  FarmLens will use Advanced AI Vision to identify any plant species and diagnose diseases from photos.
                 </p>
               </div>
             </>
@@ -109,7 +109,7 @@ export function ApiKeySettings({ onClose }) {
                   AI Vision Not Configured
                 </span>
                 <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: 0 }}>
-                  Without an API key, FarmLens uses basic pixel analysis (limited accuracy). Add a free Gemini API key for real plant identification.
+                  Add a free AI Vision API key to enable real-time plant identification and diagnosis.
                 </p>
               </div>
             </>
@@ -141,7 +141,7 @@ export function ApiKeySettings({ onClose }) {
         {/* API Key Input */}
         <div style={{ marginBottom: '16px' }}>
           <label style={{ fontSize: '0.85rem', color: 'var(--text-main)', fontWeight: 600, display: 'block', marginBottom: '6px' }}>
-            Gemini API Key:
+            AI API Key:
           </label>
           <div style={{ display: 'flex', gap: '8px' }}>
             <div style={{ flex: 1, position: 'relative' }}>
@@ -199,7 +199,7 @@ export function ApiKeySettings({ onClose }) {
 
         {/* Privacy note */}
         <p style={{ fontSize: '0.72rem', color: 'var(--text-dim)', marginTop: '16px', textAlign: 'center' }}>
-          🔒 Your API key is stored locally in your browser only. It is never sent to any server except Google's Gemini API.
+          🔒 Your API key is stored locally in your browser only. It is never sent to any third-party server.
         </p>
       </div>
     </div>

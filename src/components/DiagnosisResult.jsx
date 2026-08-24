@@ -118,7 +118,7 @@ export function DiagnosisResult({ result, imagePreview, plantPart, onSaveScan, o
             </span>
             {aiPowered ? (
               <span className="badge badge-green" style={{ fontSize: '0.65rem', background: 'rgba(16, 185, 129, 0.2)', border: '1px solid #34D399' }}>
-                ⚡ Gemini AI
+                ⚡ AI Vision
               </span>
             ) : (
               <span className="badge badge-amber" style={{ fontSize: '0.65rem' }}>

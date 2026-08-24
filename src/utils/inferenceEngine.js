@@ -19,7 +19,7 @@ export async function classifyLeafImage(imageInput, forceClassId = null, cropFil
       topCandidates: [],
       isSpecimenValid: false,
       aiPowered: false,
-      warningMessage: 'Gemini AI API key is not configured. Please click "Setup AI Key" in the navbar to add your free Google Gemini API key. Get one at aistudio.google.com/apikey'
+      warningMessage: 'AI API key is not configured. Please click "Setup AI Key" in the navbar to configure your API key.'
     };
   }
 
@@ -44,7 +44,7 @@ export async function classifyLeafImage(imageInput, forceClassId = null, cropFil
         topCandidates: [],
         isSpecimenValid: false,
         aiPowered: true,
-        warningMessage: 'Gemini AI could not identify the plant in this image. Please try with a clearer photo showing the plant or affected area more clearly.'
+        warningMessage: 'AI could not identify the plant in this image. Please try with a clearer photo showing the plant or affected area more clearly.'
       };
     }
 
