@@ -70,14 +70,7 @@ export function Navbar({ activeTab, setActiveTab, currentLang, setCurrentLang, o
             <span>AI Extension Agent</span>
           </button>
 
-          <button
-            onClick={() => setActiveTab('history')}
-            className={activeTab === 'history' ? 'btn-primary' : 'btn-secondary'}
-            style={{ padding: '8px 14px', fontSize: '0.85rem' }}
-          >
-            <History size={16} />
-            {t.navHistory}
-          </button>
+
 
           <button
             onClick={() => setActiveTab('staples')}

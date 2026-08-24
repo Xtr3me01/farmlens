@@ -134,10 +134,18 @@ export function App() {
               )}
 
               {!selectedImage && !isAnalyzing && (
-                <CameraCapture
-                  onImageSelected={handleImageSelected}
-                  currentLang={currentLang}
-                />
+                <>
+                  <CameraCapture
+                    onImageSelected={handleImageSelected}
+                    currentLang={currentLang}
+                  />
+                  <ScanHistory
+                    scanHistory={scanHistory}
+                    onClearHistory={handleClearHistory}
+                    onReopenScan={handleReopenScan}
+                    currentLang={currentLang}
+                  />
+                </>
               )}
 
               {isAnalyzing && (
@@ -170,14 +178,7 @@ export function App() {
             />
           )}
 
-          {activeTab === 'history' && (
-            <ScanHistory
-              scanHistory={scanHistory}
-              onClearHistory={handleClearHistory}
-              onReopenScan={handleReopenScan}
-              currentLang={currentLang}
-            />
-          )}
+
 
           {activeTab === 'staples' && (
             <StapleCropsNotice

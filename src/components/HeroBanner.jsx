@@ -2,7 +2,7 @@ import React from 'react';
 import { Camera, ShieldCheck, Zap, AlertTriangle, ArrowRight } from 'lucide-react';
 import { TRANSLATIONS } from '../data/translations.js';
 
-export function HeroBanner({ onStartScan, onOpenLibrary, currentLang }) {
+export function HeroBanner({ onStartScan, currentLang }) {
   const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
 
   return (
@@ -20,23 +20,6 @@ export function HeroBanner({ onStartScan, onOpenLibrary, currentLang }) {
           pointerEvents: 'none'
         }} />
 
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '8px',
-          padding: '6px 14px',
-          borderRadius: '9999px',
-          background: 'rgba(245, 158, 11, 0.12)',
-          border: '1px solid rgba(245, 158, 11, 0.3)',
-          color: '#FBBF24',
-          fontSize: '0.8rem',
-          fontWeight: 600,
-          marginBottom: '16px'
-        }}>
-          <AlertTriangle size={15} color="#FBBF24" />
-          <span>{t.extensionNotice}</span>
-        </div>
-
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', alignItems: 'center' }}>
           <div>
             <h1 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.5rem)', lineHeight: 1.2, marginBottom: '14px' }}>
@@ -50,10 +33,6 @@ export function HeroBanner({ onStartScan, onOpenLibrary, currentLang }) {
               <button onClick={onStartScan} className="btn-primary" style={{ padding: '14px 26px', fontSize: '1rem' }}>
                 <Camera size={20} />
                 <span>Diagnose Specimen Now</span>
-              </button>
-              <button onClick={onOpenLibrary} className="btn-secondary" style={{ padding: '14px 22px', fontSize: '0.95rem' }}>
-                {t.ctaLibrary}
-                <ArrowRight size={18} />
               </button>
             </div>
           </div>
