@@ -9,9 +9,11 @@ export function AuthModal({ onClose, onLoginSuccess }) {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleAuth = (e) => {
+  const handleAuth = async (e) => {
     e.preventDefault();
+    if (isLoading) return;
     setError('');
     setSuccess('');
 
@@ -30,53 +32,83 @@ export function AuthModal({ onClose, onLoginSuccess }) {
       return;
     }
 
-    const storedUsers = JSON.parse(localStorage.getItem('farmlens_mock_users') || '[]');
+    setIsLoading(true);
 
-    if (activeTab === 'login') {
-      // Login validation
-      const matchedUser = storedUsers.find(
-        (u) => u.email.toLowerCase() === email.toLowerCase().trim() && u.password === password
-      );
+    try {
+      // 1. Fetch current users list from the cloud database
+      const response = await fetch('https://extendsclass.com/api/json-storage/bin/ffddabf');
+      if (!response.ok) {
+        throw new Error('Could not connect to authentication database.');
+      }
+      const data = await response.json();
+      const storedUsers = data.users || [];
 
-      if (matchedUser) {
-        setSuccess('Welcome back!');
+      if (activeTab === 'login') {
+        // Login validation
+        const matchedUser = storedUsers.find(
+          (u) => u.email.toLowerCase() === email.toLowerCase().trim() && u.password === password
+        );
+
+        if (matchedUser) {
+          setSuccess('Welcome back!');
+          setTimeout(() => {
+            onLoginSuccess(matchedUser);
+            if (onClose) onClose();
+          }, 1000);
+        } else {
+          setError('Invalid email or password.');
+          setIsLoading(false);
+        }
+      } else {
+        // Sign Up validation
+        if (!name.trim()) {
+          setError('Please enter your name.');
+          setIsLoading(false);
+          return;
+        }
+
+        const emailExists = storedUsers.some(
+          (u) => u.email.toLowerCase() === email.toLowerCase().trim()
+        );
+
+        if (emailExists) {
+          setError('An account with this email already exists.');
+          setIsLoading(false);
+          return;
+        }
+
+        const newUser = {
+          name: name.trim(),
+          email: email.toLowerCase().trim(),
+          password: password
+        };
+
+        const updatedUsers = [...storedUsers, newUser];
+
+        // 2. Put the updated users list back to the cloud database
+        const updateResponse = await fetch('https://extendsclass.com/api/json-storage/bin/ffddabf', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Security-key': 'farmlens_auth_secure_9e5c3e7b1a20'
+          },
+          body: JSON.stringify({ users: updatedUsers })
+        });
+
+        if (!updateResponse.ok) {
+          throw new Error('Failed to register user to cloud database.');
+        }
+
+        setSuccess('Account created successfully!');
         setTimeout(() => {
-          onLoginSuccess(matchedUser);
+          onLoginSuccess(newUser);
           if (onClose) onClose();
         }, 1000);
-      } else {
-        setError('Invalid email or password.');
       }
-    } else {
-      // Sign Up validation
-      if (!name.trim()) {
-        setError('Please enter your name.');
-        return;
-      }
-
-      const emailExists = storedUsers.some(
-        (u) => u.email.toLowerCase() === email.toLowerCase().trim()
-      );
-
-      if (emailExists) {
-        setError('An account with this email already exists.');
-        return;
-      }
-
-      const newUser = {
-        name: name.trim(),
-        email: email.toLowerCase().trim(),
-        password: password
-      };
-
-      storedUsers.push(newUser);
-      localStorage.setItem('farmlens_mock_users', JSON.stringify(storedUsers));
-
-      setSuccess('Account created successfully!');
-      setTimeout(() => {
-        onLoginSuccess(newUser);
-        if (onClose) onClose();
-      }, 1000);
+    } catch (err) {
+      console.error('Auth error:', err);
+      setError(err.message || 'A network error occurred. Please check your internet connection and try again.');
+      setIsLoading(false);
     }
   };
 
@@ -135,7 +167,7 @@ export function AuthModal({ onClose, onLoginSuccess }) {
         {/* Tabs switcher */}
         <div style={{ display: 'flex', borderBottom: '1px solid var(--color-border)', marginBottom: '24px' }}>
           <button
-            onClick={() => { setActiveTab('login'); setError(''); setSuccess(''); }}
+            onClick={() => { if (!isLoading) { setActiveTab('login'); setError(''); setSuccess(''); } }}
             style={{
               flex: 1,
               background: 'transparent',
@@ -145,13 +177,13 @@ export function AuthModal({ onClose, onLoginSuccess }) {
               paddingBottom: '12px',
               fontSize: '1rem',
               fontWeight: 600,
-              cursor: 'pointer'
+              cursor: isLoading ? 'not-allowed' : 'pointer'
             }}
           >
             Login
           </button>
           <button
-            onClick={() => { setActiveTab('signup'); setError(''); setSuccess(''); }}
+            onClick={() => { if (!isLoading) { setActiveTab('signup'); setError(''); setSuccess(''); } }}
             style={{
               flex: 1,
               background: 'transparent',
@@ -161,7 +193,7 @@ export function AuthModal({ onClose, onLoginSuccess }) {
               paddingBottom: '12px',
               fontSize: '1rem',
               fontWeight: 600,
-              cursor: 'pointer'
+              cursor: isLoading ? 'not-allowed' : 'pointer'
             }}
           >
             Sign Up
@@ -199,6 +231,7 @@ export function AuthModal({ onClose, onLoginSuccess }) {
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Full Name"
                 style={inputStyle}
+                disabled={isLoading}
                 required
               />
             </div>
@@ -212,6 +245,7 @@ export function AuthModal({ onClose, onLoginSuccess }) {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email Address"
               style={inputStyle}
+              disabled={isLoading}
               required
             />
           </div>
@@ -224,14 +258,16 @@ export function AuthModal({ onClose, onLoginSuccess }) {
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Password (min 6 chars)"
               style={inputStyle}
+              disabled={isLoading}
               required
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
+              disabled={isLoading}
               style={{
                 position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)',
-                background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer'
+                background: 'none', border: 'none', color: 'var(--text-muted)', cursor: isLoading ? 'not-allowed' : 'pointer'
               }}
             >
               {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -240,10 +276,19 @@ export function AuthModal({ onClose, onLoginSuccess }) {
 
           <button
             type="submit"
+            disabled={isLoading}
             className="btn-primary"
-            style={{ padding: '12px', fontSize: '0.95rem', fontWeight: 700, width: '100%', marginTop: '8px' }}
+            style={{
+              padding: '12px',
+              fontSize: '0.95rem',
+              fontWeight: 700,
+              width: '100%',
+              marginTop: '8px',
+              opacity: isLoading ? 0.7 : 1,
+              cursor: isLoading ? 'not-allowed' : 'pointer'
+            }}
           >
-            {activeTab === 'login' ? 'Log In' : 'Create Account'}
+            {isLoading ? 'Connecting...' : (activeTab === 'login' ? 'Log In' : 'Create Account')}
           </button>
         </form>
       </div>
