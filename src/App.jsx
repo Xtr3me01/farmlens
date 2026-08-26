@@ -9,6 +9,7 @@ import { StapleCropsNotice } from './components/StapleCropsNotice.jsx';
 import { AgentChat } from './components/AgentChat.jsx';
 import { ApiKeySettings } from './components/ApiKeySettings.jsx';
 import { Footer } from './components/Footer.jsx';
+import { AuthModal } from './components/AuthModal.jsx';
 import { classifyLeafImage } from './utils/inferenceEngine.js';
 
 export function App() {
@@ -21,6 +22,8 @@ export function App() {
   const [diagnosisResult, setDiagnosisResult] = useState(null);
   const [scanHistory, setScanHistory] = useState([]);
   const [showApiSettings, setShowApiSettings] = useState(false);
+  const [currentUser, setCurrentUser] = useState(null);
+  const [showAuthModal, setShowAuthModal] = useState(false);
 
   useEffect(() => {
     try {
@@ -28,10 +31,24 @@ export function App() {
       if (saved) {
         setScanHistory(JSON.parse(saved));
       }
+      const savedUser = localStorage.getItem('farmlens_user');
+      if (savedUser) {
+        setCurrentUser(JSON.parse(savedUser));
+      }
     } catch (e) {
-      console.warn('Failed to read scan history from LocalStorage:', e);
+      console.warn('Failed to read from LocalStorage:', e);
     }
   }, []);
+
+  const handleLoginSuccess = (user) => {
+    setCurrentUser(user);
+    localStorage.setItem('farmlens_user', JSON.stringify(user));
+  };
+
+  const handleLogout = () => {
+    setCurrentUser(null);
+    localStorage.removeItem('farmlens_user');
+  };
 
   const handleImageSelected = async (dataUrl, sampleKey = null, cropFilter = null, plantPartFilter = 'Leaf') => {
     setSelectedImage(dataUrl);
@@ -113,6 +130,9 @@ export function App() {
         currentLang={currentLang}
         setCurrentLang={setCurrentLang}
         onOpenApiSettings={() => setShowApiSettings(true)}
+        currentUser={currentUser}
+        onOpenAuth={() => setShowAuthModal(true)}
+        onLogout={handleLogout}
       />
 
       <main style={{ flex: 1 }}>
@@ -165,6 +185,8 @@ export function App() {
                   currentLang={currentLang}
                   onUpdatePrediction={(updated) => setDiagnosisResult(updated)}
                   onOpenChatWithContext={() => setActiveTab('agent')}
+                  currentUser={currentUser}
+                  onOpenAuth={() => setShowAuthModal(true)}
                 />
               )}
             </>
@@ -194,6 +216,10 @@ export function App() {
 
       {showApiSettings && (
         <ApiKeySettings onClose={() => setShowApiSettings(false)} />
+      )}
+
+      {showAuthModal && (
+        <AuthModal onClose={() => setShowAuthModal(false)} onLoginSuccess={handleLoginSuccess} />
       )}
 
     </div>

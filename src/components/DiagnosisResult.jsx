@@ -3,7 +3,7 @@ import { AlertTriangle, Volume2, Save, RefreshCw, CheckCircle } from 'lucide-rea
 import confetti from 'canvas-confetti';
 import { TRANSLATIONS } from '../data/translations.js';
 
-export function DiagnosisResult({ result, imagePreview, plantPart, onSaveScan, onScanAnother, currentLang, onUpdatePrediction, onOpenChatWithContext }) {
+export function DiagnosisResult({ result, imagePreview, plantPart, onSaveScan, onScanAnother, currentLang, onUpdatePrediction, onOpenChatWithContext, currentUser, onOpenAuth }) {
   const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
   const [activeTab, setActiveTab] = useState('fungicides'); // 'fungicides', 'organic', 'chemical', 'symptoms', 'prevention'
   const [isSpeaking, setIsSpeaking] = useState(false);
@@ -59,6 +59,11 @@ export function DiagnosisResult({ result, imagePreview, plantPart, onSaveScan, o
   };
 
   const handleSave = () => {
+    if (!currentUser) {
+      alert('Please log in or sign up to save diagnostics to your farming history.');
+      onOpenAuth();
+      return;
+    }
     onSaveScan({
       id: Date.now().toString(),
       date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
