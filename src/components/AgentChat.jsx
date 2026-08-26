@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Send, Bot, User, Volume2, Sparkles, Trash2, Leaf, ShieldAlert, ArrowLeft, MessageSquare } from 'lucide-react';
 import { QUICK_SUGGESTION_PROMPTS, generateAgentResponse } from '../data/agentKnowledgeBase.js';
 import { TRANSLATIONS } from '../data/translations.js';
+import { generateChatResponseWithGemini, hasApiKey, getApiKey } from '../utils/geminiVision.js';
 
 export function AgentChat({ activeSpecimen, currentLang, onBackToDiagnosis }) {
   const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
@@ -29,7 +30,7 @@ export function AgentChat({ activeSpecimen, currentLang, onBackToDiagnosis }) {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isTyping]);
 
-  const handleSendMessage = (textToSend = null) => {
+  const handleSendMessage = async (textToSend = null) => {
     const text = (textToSend || inputMsg).trim();
     if (!text) return;
 
@@ -40,22 +41,40 @@ export function AgentChat({ activeSpecimen, currentLang, onBackToDiagnosis }) {
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
 
-    setMessages(prev => [...prev, userMsgObj]);
+    const updatedMessages = [...messages, userMsgObj];
+    setMessages(updatedMessages);
     setInputMsg('');
     setIsTyping(true);
 
-    // Simulate agent thinking latency
-    setTimeout(() => {
-      const responseText = generateAgentResponse(text, activeSpecimen, currentLang);
+    try {
+      let responseText = '';
+      if (hasApiKey()) {
+        const apiKey = getApiKey();
+        responseText = await generateChatResponseWithGemini(updatedMessages, activeSpecimen, apiKey);
+      } else {
+        // Fallback to local rule-based database matching engine
+        responseText = generateAgentResponse(text, activeSpecimen, currentLang);
+      }
+
       const agentMsgObj = {
-        id: (Date.now() + 1).toString(),
+        id: Date.now().toString(),
         sender: 'agent',
         text: responseText,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
       setMessages(prev => [...prev, agentMsgObj]);
+    } catch (err) {
+      console.error('Agent chat error:', err);
+      const errorMsgObj = {
+        id: Date.now().toString(),
+        sender: 'agent',
+        text: `⚠️ **Error:** Failed to connect to AI Agent. Please check your internet connection or configure your AI API key.`,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+      setMessages(prev => [...prev, errorMsgObj]);
+    } finally {
       setIsTyping(false);
-    }, 700);
+    }
   };
 
   const handleAudioPlayback = (msgId, text) => {

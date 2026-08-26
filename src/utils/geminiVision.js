@@ -141,3 +141,72 @@ export function saveApiKey(key) {
 export function hasApiKey() {
   return Boolean(import.meta.env?.VITE_GEMINI_API_KEY || localStorage.getItem(STORAGE_KEY));
 }
+
+/**
+ * Generates a conversational AI response using the Gemini API.
+ * Uses the system prompt and passes the multi-turn conversation history.
+ *
+ * @param {Array} messages - List of chat message objects
+ * @param {object} activeSpecimen - The active scan diagnosis (if any)
+ * @param {string} apiKey - Gemini API Key
+ * @returns {Promise<string>} The generated text response
+ */
+export async function generateChatResponseWithGemini(messages, activeSpecimen = null, apiKey) {
+  if (!apiKey) {
+    throw new Error('API key is required.');
+  }
+
+  // Format messages into Gemini's contents array structure
+  const contents = messages.map(msg => ({
+    role: msg.sender === 'user' ? 'user' : 'model',
+    parts: [{ text: msg.text }]
+  }));
+
+  // Setup the system instructions
+  let systemInstructionText = `You are Dr. Lens, an expert AI Agricultural Extension Officer specializing in Nigerian smallholder farming, crop pest/disease management, and inputs.
+Your knowledge base covers 50+ crop diseases across Maize, Cassava, Yam, Rice, Tomato, Pepper, Potato, Cowpea (Beans), Cocoa, Okra, Cucumber, and Citrus.
+
+Key Extension Guidelines:
+1. Recommend original tested fungicides and insecticides available in Nigeria:
+   - Contact Fungicides (Surface prevention): Emzeb 80 WP (Mancozeb 80%), Glory Fungicide, Copper Hydroxide. Price range: ₦2,500 – ₦5,500.
+   - Systemic Fungicides (Internal curative): Ridomil Gold 250g (Metalaxyl + Mancozeb), Funguforce Gold (Azoxystrobin + Difenoconazole), Ortiva Top, Vanguish 1L. Price range: ₦3,500 – ₦8,500.
+   - Application Frequency: Spray every 7–10 days during the rainy season.
+2. For Fall Armyworm (Maize): Emamectin Benzoate 5% SG or Vanguish 1L directly into central whorls, or dry ash/sand mixed with neem powder.
+3. For Tuta Absoluta (Tomato): Vanguish 1L, yellow pheromone traps, destroy nightshade weeds.
+4. For Cassava Mosaic (CMD): Recommend NASC certified TME 419 cuttings; rogue out infected plants within first 90 days.
+5. For Yam Anthracnose: Pre-planting seed tuber dip in Emzeb 80 WP + wood ash; stake vines 2-3m high.
+6. For Rice Blast: FARO 44 / FARO 52 seeds; Funguforce Gold spray at tillering and booting.
+
+Keep responses concise, highly practical, encouraging, friendly, and clear for Nigerian farmers. You can answer basic greetings like "Hi", "How are you doing?" and other conversational questions naturally, but always guide the user back to farming, crop health, or their agricultural needs.`;
+
+  if (activeSpecimen && activeSpecimen.primaryPrediction) {
+    const p = activeSpecimen.primaryPrediction;
+    systemInstructionText += `\n\nCURRENT CONTEXT: The user is currently inspecting a ${p.crop} crop specimen diagnosed with ${p.name} (${p.category}). Scientific name: ${p.biologicalName || 'N/A'}. Severity is ${p.severity}. If they ask relevant follow-up questions, apply this context.`;
+  }
+
+  const requestBody = {
+    systemInstruction: {
+      parts: [{ text: systemInstructionText }]
+    },
+    contents: contents
+  };
+
+  const response = await fetch(`${GEMINI_ENDPOINT}?key=${apiKey}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(requestBody)
+  });
+
+  if (!response.ok) {
+    const errText = await response.text();
+    throw new Error(`Gemini API Error: ${response.status} - ${errText}`);
+  }
+
+  const data = await response.json();
+  const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (!rawText) {
+    throw new Error('Received empty response from AI.');
+  }
+
+  return rawText;
+}
