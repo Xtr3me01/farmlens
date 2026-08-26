@@ -10,6 +10,7 @@ import { AgentChat } from './components/AgentChat.jsx';
 import { ApiKeySettings } from './components/ApiKeySettings.jsx';
 import { Footer } from './components/Footer.jsx';
 import { AuthModal } from './components/AuthModal.jsx';
+import { ImagePreviewScreen } from './components/ImagePreviewScreen.jsx';
 import { classifyLeafImage } from './utils/inferenceEngine.js';
 
 export function App() {
@@ -23,6 +24,11 @@ export function App() {
   const [scanHistory, setScanHistory] = useState([]);
   const [showApiSettings, setShowApiSettings] = useState(false);
   const [currentUser, setCurrentUser] = useState(null);
+  
+  // Image preview states
+  const [showPreview, setShowPreview] = useState(false);
+  const [activeSampleKey, setActiveSampleKey] = useState(null);
+  const [activeCropFilter, setActiveCropFilter] = useState(null);
 
   useEffect(() => {
     try {
@@ -76,14 +82,23 @@ export function App() {
     }
   };
 
-  const handleImageSelected = async (dataUrl, sampleKey = null, cropFilter = null, plantPartFilter = 'Leaf') => {
+  const handleImageSelected = (dataUrl, sampleKey = null, cropFilter = null, plantPartFilter = 'Leaf') => {
     setSelectedImage(dataUrl);
     setSelectedPlantPart(plantPartFilter || 'Leaf');
+    setActiveSampleKey(sampleKey);
+    setActiveCropFilter(cropFilter);
+    setShowPreview(true);
+    setDiagnosisResult(null);
+  };
+
+  const handleBeginDiagnosis = async (plantPart) => {
+    setSelectedPlantPart(plantPart);
+    setShowPreview(false);
     setIsAnalyzing(true);
     setDiagnosisResult(null);
 
     try {
-      const result = await classifyLeafImage(dataUrl, sampleKey, cropFilter, plantPartFilter);
+      const result = await classifyLeafImage(selectedImage, activeSampleKey, activeCropFilter, plantPart);
       setDiagnosisResult(result);
     } catch (err) {
       console.error('Classification error:', err);
@@ -145,6 +160,9 @@ export function App() {
     setSelectedImage(null);
     setDiagnosisResult(null);
     setIsAnalyzing(false);
+    setShowPreview(false);
+    setActiveSampleKey(null);
+    setActiveCropFilter(null);
   };
 
   if (!currentUser) {
@@ -200,6 +218,15 @@ export function App() {
                     currentLang={currentLang}
                   />
                 </>
+              )}
+
+              {selectedImage && showPreview && !isAnalyzing && !diagnosisResult && (
+                <ImagePreviewScreen
+                  imagePreview={selectedImage}
+                  onCancel={resetScan}
+                  onDiagnose={handleBeginDiagnosis}
+                  currentLang={currentLang}
+                />
               )}
 
               {isAnalyzing && (
