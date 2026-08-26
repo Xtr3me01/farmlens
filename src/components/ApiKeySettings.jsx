@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Key, CheckCircle, AlertCircle, ExternalLink, X, Eye, EyeOff } from 'lucide-react';
 import { getApiKey, saveApiKey, hasApiKey } from '../utils/geminiVision.js';
 
-export function ApiKeySettings({ onClose }) {
+export function ApiKeySettings({ onClose, currentUser, onUpdateUser }) {
   const [apiKey, setApiKeyState] = useState('');
   const [showKey, setShowKey] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -19,6 +19,9 @@ export function ApiKeySettings({ onClose }) {
   const handleSave = () => {
     if (apiKey.trim()) {
       saveApiKey(apiKey.trim());
+      if (currentUser && onUpdateUser) {
+        onUpdateUser({ ...currentUser, apiKey: apiKey.trim() });
+      }
       setSaved(true);
       setHasExistingKey(true);
       setTimeout(() => setSaved(false), 3000);
@@ -27,6 +30,9 @@ export function ApiKeySettings({ onClose }) {
 
   const handleRemove = () => {
     localStorage.removeItem('farmlens_gemini_api_key');
+    if (currentUser && onUpdateUser) {
+      onUpdateUser({ ...currentUser, apiKey: '' });
+    }
     setApiKeyState('');
     setHasExistingKey(false);
   };

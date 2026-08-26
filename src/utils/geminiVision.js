@@ -114,15 +114,22 @@ export async function identifyPlantWithGemini(imageDataUrl, apiKey) {
   return result;
 }
 
-/**
- * Retrieve the Gemini API key.
- * Priority: 1) .env.local (VITE_GEMINI_API_KEY)  2) localStorage
- * @returns {string|null}
- */
 export function getApiKey() {
   // Check .env.local first (set via VITE_GEMINI_API_KEY in .env.local)
   const envKey = import.meta.env?.VITE_GEMINI_API_KEY;
   if (envKey) return envKey;
+
+  // Check if saved in local user profile session
+  try {
+    const userStr = localStorage.getItem('farmlens_user');
+    if (userStr) {
+      const user = JSON.parse(userStr);
+      if (user.apiKey) return user.apiKey;
+    }
+  } catch (e) {
+    console.warn('Failed to read user apiKey:', e);
+  }
+
   return localStorage.getItem(STORAGE_KEY);
 }
 
@@ -139,7 +146,19 @@ export function saveApiKey(key) {
  * @returns {boolean}
  */
 export function hasApiKey() {
-  return Boolean(import.meta.env?.VITE_GEMINI_API_KEY || localStorage.getItem(STORAGE_KEY));
+  if (import.meta.env?.VITE_GEMINI_API_KEY) return true;
+
+  try {
+    const userStr = localStorage.getItem('farmlens_user');
+    if (userStr) {
+      const user = JSON.parse(userStr);
+      if (user.apiKey) return true;
+    }
+  } catch (e) {
+    // ignore
+  }
+
+  return Boolean(localStorage.getItem(STORAGE_KEY));
 }
 
 /**

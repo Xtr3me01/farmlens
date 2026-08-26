@@ -49,6 +49,33 @@ export function App() {
     localStorage.removeItem('farmlens_user');
   };
 
+  const handleUpdateUser = async (updatedUser) => {
+    setCurrentUser(updatedUser);
+    localStorage.setItem('farmlens_user', JSON.stringify(updatedUser));
+
+    try {
+      const response = await fetch('https://extendsclass.com/api/json-storage/bin/ffddabf');
+      if (response.ok) {
+        const data = await response.json();
+        const storedUsers = data.users || [];
+        const index = storedUsers.findIndex(u => u.email.toLowerCase() === updatedUser.email.toLowerCase());
+        if (index !== -1) {
+          storedUsers[index] = updatedUser;
+          await fetch('https://extendsclass.com/api/json-storage/bin/ffddabf', {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+              'Security-key': 'farmlens_auth_secure_9e5c3e7b1a20'
+            },
+            body: JSON.stringify({ users: storedUsers })
+          });
+        }
+      }
+    } catch (e) {
+      console.warn('Failed to sync updates to cloud database:', e);
+    }
+  };
+
   const handleImageSelected = async (dataUrl, sampleKey = null, cropFilter = null, plantPartFilter = 'Leaf') => {
     setSelectedImage(dataUrl);
     setSelectedPlantPart(plantPartFilter || 'Leaf');
@@ -221,7 +248,11 @@ export function App() {
       <Footer />
 
       {showApiSettings && (
-        <ApiKeySettings onClose={() => setShowApiSettings(false)} />
+        <ApiKeySettings 
+          onClose={() => setShowApiSettings(false)} 
+          currentUser={currentUser}
+          onUpdateUser={handleUpdateUser}
+        />
       )}
 
     </div>
