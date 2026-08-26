@@ -42,7 +42,7 @@ export function AuthModal({ onClose, onLoginSuccess }) {
         setSuccess('Welcome back!');
         setTimeout(() => {
           onLoginSuccess(matchedUser);
-          onClose();
+          if (onClose) onClose();
         }, 1000);
       } else {
         setError('Invalid email or password.');
@@ -75,7 +75,7 @@ export function AuthModal({ onClose, onLoginSuccess }) {
       setSuccess('Account created successfully!');
       setTimeout(() => {
         onLoginSuccess(newUser);
-        onClose();
+        if (onClose) onClose();
       }, 1000);
     }
   };
@@ -104,7 +104,7 @@ export function AuthModal({ onClose, onLoginSuccess }) {
     <div style={{
       position: 'fixed',
       inset: 0,
-      background: 'rgba(0, 0, 0, 0.85)',
+      background: onClose ? 'rgba(0, 0, 0, 0.85)' : 'radial-gradient(circle at top, #064E3B 0%, #04100C 100%)',
       backdropFilter: 'blur(10px)',
       zIndex: 500,
       display: 'flex',
@@ -118,17 +118,19 @@ export function AuthModal({ onClose, onLoginSuccess }) {
         padding: '32px',
         position: 'relative'
       }}>
-        <button
-          onClick={onClose}
-          style={{
-            position: 'absolute', right: '16px', top: '16px',
-            background: 'rgba(255,255,255,0.1)', border: 'none', color: '#FFF',
-            borderRadius: '50%', width: '32px', height: '32px', cursor: 'pointer',
-            display: 'flex', alignItems: 'center', justifyContent: 'center'
-          }}
-        >
-          <X size={18} />
-        </button>
+        {onClose && (
+          <button
+            onClick={onClose}
+            style={{
+              position: 'absolute', right: '16px', top: '16px',
+              background: 'rgba(255,255,255,0.1)', border: 'none', color: '#FFF',
+              borderRadius: '50%', width: '32px', height: '32px', cursor: 'pointer',
+              display: 'flex', alignItems: 'center', justifyContent: 'center'
+            }}
+          >
+            <X size={18} />
+          </button>
+        )}
 
         {/* Tabs switcher */}
         <div style={{ display: 'flex', borderBottom: '1px solid var(--color-border)', marginBottom: '24px' }}>

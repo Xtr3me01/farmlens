@@ -23,7 +23,6 @@ export function App() {
   const [scanHistory, setScanHistory] = useState([]);
   const [showApiSettings, setShowApiSettings] = useState(false);
   const [currentUser, setCurrentUser] = useState(null);
-  const [showAuthModal, setShowAuthModal] = useState(false);
 
   useEffect(() => {
     try {
@@ -121,6 +120,15 @@ export function App() {
     setIsAnalyzing(false);
   };
 
+  if (!currentUser) {
+    return (
+      <AuthModal
+        onClose={null}
+        onLoginSuccess={handleLoginSuccess}
+      />
+    );
+  }
+
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       
@@ -131,7 +139,6 @@ export function App() {
         setCurrentLang={setCurrentLang}
         onOpenApiSettings={() => setShowApiSettings(true)}
         currentUser={currentUser}
-        onOpenAuth={() => setShowAuthModal(true)}
         onLogout={handleLogout}
       />
 
@@ -186,7 +193,6 @@ export function App() {
                   onUpdatePrediction={(updated) => setDiagnosisResult(updated)}
                   onOpenChatWithContext={() => setActiveTab('agent')}
                   currentUser={currentUser}
-                  onOpenAuth={() => setShowAuthModal(true)}
                 />
               )}
             </>
@@ -216,10 +222,6 @@ export function App() {
 
       {showApiSettings && (
         <ApiKeySettings onClose={() => setShowApiSettings(false)} />
-      )}
-
-      {showAuthModal && (
-        <AuthModal onClose={() => setShowAuthModal(false)} onLoginSuccess={handleLoginSuccess} />
       )}
 
     </div>

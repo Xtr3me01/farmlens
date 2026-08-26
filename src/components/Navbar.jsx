@@ -131,7 +131,7 @@ export function Navbar({ activeTab, setActiveTab, currentLang, setCurrentLang, o
           </div>
 
           {/* User Auth widget */}
-          {currentUser ? (
+          {currentUser && (
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(6, 78, 59, 0.2)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)', padding: '4px 10px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <User size={13} color="#34D399" />
@@ -155,23 +155,6 @@ export function Navbar({ activeTab, setActiveTab, currentLang, setCurrentLang, o
                 <LogOut size={13} />
               </button>
             </div>
-          ) : (
-            <button
-              onClick={onOpenAuth}
-              className="btn-secondary"
-              style={{
-                padding: '6px 12px',
-                fontSize: '0.72rem',
-                fontWeight: 700,
-                display: 'flex',
-                alignItems: 'center',
-                gap: '5px',
-                border: 'none'
-              }}
-            >
-              <User size={13} />
-              <span>Login / Sign Up</span>
-            </button>
           )}
         </div>
 
