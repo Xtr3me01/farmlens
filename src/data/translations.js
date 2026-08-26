@@ -32,7 +32,7 @@ export const TRANSLATIONS = {
     scanningTitle: 'Analyzing Leaf Sample...',
     scanningStep1: 'Resizing to 96×96 RGB matrix...',
     scanningStep2: 'Extracting leaf texture & spectral features...',
-    scanningStep3: 'Running 4-Block CNN inference classifier...',
+    scanningStep3: 'Preparing image for analysis...',
     scanningStep4: 'Mapping to diagnostic treatment plan...',
 
     // Result
@@ -85,7 +85,7 @@ export const TRANSLATIONS = {
     scanningTitle: 'Ana Binciken Ganye...',
     scanningStep1: 'Ana gyara girman hoto zuwa 96x96...',
     scanningStep2: 'Ana fitar da siffofin ganye...',
-    scanningStep3: 'Ana sarrafa tsarin binciken AI...',
+    scanningStep3: 'Shirya hoto don bincike...',
     scanningStep4: 'Ana shirya hanyoyin magani...',
 
     resultTitle: 'Sakamakon Bincike',
@@ -135,7 +135,7 @@ export const TRANSLATIONS = {
     scanningTitle: 'Nṣe Àyẹwò Ewe...',
     scanningStep1: 'Nṣatunṣe iwọn àworan...',
     scanningStep2: 'Nfa àwọn àmì ewe jade...',
-    scanningStep3: 'Nṣe àyẹwò pẹlu AI...',
+    scanningStep3: 'Ngbaradi àworan fun àyẹwò...',
     scanningStep4: 'Nṣeto ìtọjú àìsàn...',
 
     resultTitle: 'Àkótán Àyẹwò',
@@ -184,7 +184,7 @@ export const TRANSLATIONS = {
     scanningTitle: 'Ọ na-nyocha Akwụkwọ...',
     scanningStep1: 'Ọ na-edozi nha foto...',
     scanningStep2: 'Ọ na-amụ sọks akwụkwọ...',
-    scanningStep3: 'AI na-arụ ọrụ nyocha...',
+    scanningStep3: 'Ịkwadebe foto maka nyocha...',
     scanningStep4: 'Ọ na-edozi nhazi ọgwụgwọ...',
 
     resultTitle: 'Mmechi Nyocha',
