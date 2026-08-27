@@ -272,7 +272,7 @@ export function App() {
         </div>
       </main>
 
-      <Footer />
+      {activeTab !== 'agent' && <Footer />}
 
       {showApiSettings && (
         <ApiKeySettings 

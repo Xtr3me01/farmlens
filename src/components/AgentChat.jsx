@@ -113,7 +113,7 @@ export function AgentChat({ activeSpecimen, currentLang, onBackToDiagnosis }) {
   };
 
   return (
-    <div style={{ margin: '20px 0', display: 'flex', flexDirection: 'column', height: '85vh', maxHeight: '850px' }} className="glass-panel">
+    <div style={{ margin: '20px 0 0 0', display: 'flex', flexDirection: 'column', height: 'calc(100vh - 150px)', minHeight: '520px' }} className="glass-panel">
       
       {/* Header Bar */}
       <div style={{
