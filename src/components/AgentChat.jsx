@@ -113,7 +113,7 @@ export function AgentChat({ activeSpecimen, currentLang, onBackToDiagnosis }) {
   };
 
   return (
-    <div style={{ margin: '20px 0', display: 'flex', flexDirection: 'column', height: '75vh', maxHeight: '720px' }} className="glass-panel">
+    <div style={{ margin: '20px 0', display: 'flex', flexDirection: 'column', height: '85vh', maxHeight: '850px' }} className="glass-panel">
       
       {/* Header Bar */}
       <div style={{
@@ -298,38 +298,7 @@ export function AgentChat({ activeSpecimen, currentLang, onBackToDiagnosis }) {
         <div ref={chatEndRef} />
       </div>
 
-      {/* Suggestion Chips */}
-      <div style={{
-        padding: '10px 16px',
-        borderTop: '1px solid var(--color-border)',
-        background: 'rgba(18, 34, 28, 0.5)',
-        display: 'flex',
-        gap: '8px',
-        overflowX: 'auto'
-      }}>
-        {QUICK_SUGGESTION_PROMPTS.map((prompt, idx) => (
-          <button
-            key={idx}
-            onClick={() => handleSendMessage(prompt)}
-            style={{
-              background: 'rgba(6, 78, 59, 0.3)',
-              border: '1px solid var(--color-border)',
-              borderRadius: '9999px',
-              padding: '4px 12px',
-              color: 'var(--text-main)',
-              fontSize: '0.78rem',
-              cursor: 'pointer',
-              whiteSpace: 'nowrap',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px'
-            }}
-          >
-            <Sparkles size={12} color="#FBBF24" />
-            <span>{prompt}</span>
-          </button>
-        ))}
-      </div>
+
 
       {/* Input Box Bar */}
       <div style={{
